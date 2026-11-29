@@ -6,6 +6,7 @@ import { Head, Search } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import 'nextra-theme-blog/style.css'
 import './globals.css'
+import { PlausibleAnalytics } from '../components/plausible'
 import { asset, feedAlternate, pageUrl, site } from '../lib/site'
 
 export const metadata: Metadata = {
@@ -28,7 +29,9 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
-      <Head color={{ hue: 175, saturation: 55, lightness: 35 }} />
+      <Head color={{ hue: 175, saturation: 55, lightness: 35 }}>
+        <PlausibleAnalytics />
+      </Head>
       <body>
         <Layout>
           <Navbar pageMap={await getPageMap()}>
@@ -50,7 +53,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <span>
                 <a href="https://hale.ngo">Hale MTÜ</a>
               </span>
-              <a href={asset('/feed.xml')}>RSS</a>
+              <span className="openvitals-footer-links">
+                <a href="https://hale.ngo/en/privacy/">Website privacy</a>
+                <a href={asset('/feed.xml')}>RSS</a>
+              </span>
             </span>
           </Footer>
         </Layout>
