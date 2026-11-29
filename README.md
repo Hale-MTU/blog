@@ -50,6 +50,10 @@ A GitHub-style alert needs an empty quoted line after its marker:
 
 A file named `.mdx` instead of `.md` can also use React components.
 
+## Analytics
+
+Every page loads [Plausible](https://plausible.io/) (`components/plausible.tsx`), with the script of the landing page: the blog is a section of hale.ngo and is counted with it. What the site collects is in the website privacy notice, [hale.ngo/en/privacy/](https://hale.ngo/en/privacy/), which the footer links and the landing page's repository holds; a change to what this site collects goes there too.
+
 ## Local Preview
 
 ```bash
@@ -82,6 +86,7 @@ python3 -m http.server --directory /tmp/hale 3000   # http://localhost:3000/blog
 - `app/feed.xml/route.ts` - the RSS feed, written at build time.
 - `app/_meta.ts` - the navbar links.
 - `app/sitemap.ts` - `sitemap.xml`, written at build time.
+- `components/plausible.tsx` - the Plausible snippet, in the `<head>` of every page.
 - `lib/site.ts` - the site's title, description, URL and base path, used by the metadata, the feed and the sitemap. A plain `<img>` or `<a>` to a file in `public/` goes through its `asset()`; a `next/link` and an image in a post get the base path from Next.js.
 
 ## GitHub Pages

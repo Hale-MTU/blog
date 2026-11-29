@@ -48,6 +48,11 @@
   gap: 1rem;
 }
 
+.openvitals-footer-links {
+  display: flex;
+  gap: 1rem;
+}
+
 article img {
   border-radius: 10px;
 }
