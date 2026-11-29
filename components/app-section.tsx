@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { appInfo, type App } from '../lib/apps'
 import { getPosts, postApp } from '../lib/posts'
+import { asset, pageAlternates } from '../lib/site'
 import { PostCard } from './post-card'
 
 // One app's section: its mark and one line on what it is, then its posts. An app
@@ -23,7 +24,7 @@ export async function AppSection({ app }: { app: App }) {
       {posts.length === 0 ? (
         <p className="hale-empty">
           No {info.name} posts yet. New ones will appear here, on the{' '}
-          <Link href="/">home page</Link> and in the <a href="/feed.xml">RSS feed</a>.
+          <Link href="/">home page</Link> and in the <a href={asset('/feed.xml')}>RSS feed</a>.
         </p>
       ) : (
         posts.map(post => <PostCard key={post.route} post={post} />)
@@ -34,5 +35,9 @@ export async function AppSection({ app }: { app: App }) {
 
 export function appSectionMetadata(app: App) {
   const info = appInfo[app]
-  return { title: info.name, description: `${info.name} posts on the Hale blog. ${info.blurb}` }
+  return {
+    title: info.name,
+    description: `${info.name} posts on the Hale blog. ${info.blurb}`,
+    alternates: pageAlternates(`/${app}`)
+  }
 }

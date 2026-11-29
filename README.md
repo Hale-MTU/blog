@@ -11,12 +11,12 @@ https://github.com/Hale-MTU/blog
 Website URL:
 
 ```text
-https://blog.hale.ngo/
+https://hale.ngo/blog/
 ```
 
 ## Writing a Post
 
-Each post is a Markdown file in `content/posts/`. The file name is the address: `content/posts/garmin-sync.md` is served at `/posts/garmin-sync/`.
+Each post is a Markdown file in `content/posts/`. The file name is the address: `content/posts/garmin-sync.md` is served at `/blog/posts/garmin-sync/`.
 
 Start the file with front matter:
 
@@ -64,10 +64,11 @@ npm run typecheck
 npm run build
 ```
 
-The build is a static export: every page is written to `out/` as `<path>/index.html`, with the RSS feed at `out/feed.xml` and the Pagefind search index in `out/_pagefind`. Search only works in the exported site, not in `npm run dev`. To preview the exported site:
+The build is a static export: every page is written to `out/` as `<path>/index.html`, with the RSS feed at `out/feed.xml` and the Pagefind search index in `out/_pagefind`. Search only works in the exported site, not in `npm run dev`. The site has the base path `/blog` (`next.config.mjs`), so the dev server answers at `http://localhost:3000/blog/`, and the exported site has to be served from a folder named `blog`:
 
 ```bash
-python3 -m http.server --directory out 3000
+mkdir -p /tmp/hale && ln -sfn "$PWD/out" /tmp/hale/blog
+python3 -m http.server --directory /tmp/hale 3000   # http://localhost:3000/blog/
 ```
 
 ## Layout
@@ -80,10 +81,15 @@ python3 -m http.server --directory out 3000
 - `app/tags/[tag]/page.tsx` - one page per tag.
 - `app/feed.xml/route.ts` - the RSS feed, written at build time.
 - `app/_meta.ts` - the navbar links.
-- `lib/site.ts` - the site's title, description and URL, used by the metadata and the feed.
+- `app/sitemap.ts` - `sitemap.xml`, written at build time.
+- `lib/site.ts` - the site's title, description, URL and base path, used by the metadata, the feed and the sitemap. A plain `<img>` or `<a>` to a file in `public/` goes through its `asset()`; a `next/link` and an image in a post get the base path from Next.js.
 
 ## GitHub Pages
 
 The GitHub Actions workflow (`.github/workflows/test.yml`) builds the site on every push and pull request and, on a push to `main`, deploys `out/` to GitHub Pages.
 
-One-time setup: in the repository's Settings → Pages, set the source to "GitHub Actions" and the custom domain to `blog.hale.ngo`, and turn on "Enforce HTTPS" once the certificate is issued. In DNS, `blog` is a `CNAME` record on hale.ngo pointing to `hale-mtu.github.io`. The old address, blog.openvitals.health, is served by a separate redirect site that forwards every path here.
+The site is served at `hale.ngo/blog`, as a section of the landing page's domain, so that the blog and the landing page count as one site to a search engine. No setting in this repository says so: the landing page's repository is the organization's Pages site (`Hale-MTU.github.io`) and holds the domain `hale.ngo`, and GitHub Pages serves every other repository of the organization that has no custom domain of its own under that domain, at `/<repository name>`. This repository is named `blog`, and `basePath` in `next.config.mjs` and `lib/site.ts` is `/blog` to match; renaming the repository moves the site.
+
+One-time setup: in the repository's Settings → Pages, set the source to "GitHub Actions" and leave the custom domain empty.
+
+`hale.ngo/robots.txt` belongs to the landing page and lists this site's sitemap. The old address, `blog.hale.ngo`, is served by the [blog-redirect](https://github.com/Hale-MTU/blog-redirect) repository, which sends every address the blog had there to the same page here.

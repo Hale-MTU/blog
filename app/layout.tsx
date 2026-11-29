@@ -6,7 +6,7 @@ import { Head, Search } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import 'nextra-theme-blog/style.css'
 import './globals.css'
-import { site } from '../lib/site'
+import { asset, feedAlternate, pageUrl, site } from '../lib/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -19,13 +19,10 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     siteName: 'Hale',
-    url: site.url
+    url: pageUrl('/')
   },
-  alternates: {
-    types: {
-      'application/rss+xml': '/feed.xml'
-    }
-  }
+  // No canonical here: the 404 page inherits this, and each real page sets its own.
+  alternates: { types: feedAlternate }
 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -36,12 +33,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Layout>
           <Navbar pageMap={await getPageMap()}>
             <Link href="/" className="openvitals-brand">
-              <img src="/hale-mark.png" alt="" width="28" height="28" />
+              <img src={asset('/hale-mark.png')} alt="" width="28" height="28" />
               <b>Hale</b>
               <span>blog</span>
             </Link>
             <a href="https://hale.ngo">hale.ngo</a>
-            <a href="https://docs.hale.ngo">Docs</a>
+            <a href="https://hale.ngo/docs/">Docs</a>
             <Search placeholder="Search posts…" className="openvitals-search" />
             <ThemeSwitch />
           </Navbar>
@@ -53,7 +50,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <span>
                 <a href="https://hale.ngo">Hale MTÜ</a>
               </span>
-              <a href="/feed.xml">RSS</a>
+              <a href={asset('/feed.xml')}>RSS</a>
             </span>
           </Footer>
         </Layout>

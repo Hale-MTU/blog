@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { generateStaticParamsFor, importPage } from 'nextra/pages'
+import { pageAlternates, pageUrl, site } from '../../lib/site'
 import { useMDXComponents as getMDXComponents } from '../../mdx-components'
 
 type PageProps = {
@@ -28,7 +29,20 @@ export async function generateMetadata(props: PageProps) {
   }
 
   const { metadata } = await importPage(params.mdxPath)
-  return metadata
+  const route = `/${params.mdxPath.join('/')}`
+
+  // Each post names its own address as the canonical one, and shares under it.
+  return {
+    ...metadata,
+    alternates: pageAlternates(route),
+    openGraph: {
+      title: metadata.title,
+      description: metadata.description ?? site.description,
+      siteName: 'Hale',
+      type: 'article',
+      url: pageUrl(route)
+    }
+  }
 }
 
 const Wrapper = getMDXComponents().wrapper!

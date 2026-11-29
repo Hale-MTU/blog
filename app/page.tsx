@@ -2,6 +2,11 @@ import Link from 'next/link'
 import { PostCard } from '../components/post-card'
 import { appInfo, apps } from '../lib/apps'
 import { getPosts, getTagCounts } from '../lib/posts'
+import { pageAlternates } from '../lib/site'
+
+export const metadata = {
+  alternates: pageAlternates('/')
+}
 
 // The blog's opening: what it is, and a way into each app's section.
 function Intro() {

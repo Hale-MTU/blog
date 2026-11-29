@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { PostCard } from '../../../components/post-card'
 import { getPosts, getTagCounts, postTags } from '../../../lib/posts'
+import { pageAlternates } from '../../../lib/site'
 
 type TagPageProps = {
   params: Promise<{
@@ -24,7 +25,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: TagPageProps) {
   const { tag } = await props.params
-  return { title: `Posts tagged “${decodeURIComponent(tag)}”` }
+  return {
+    title: `Posts tagged “${decodeURIComponent(tag)}”`,
+    alternates: pageAlternates(`/tags/${tag}`)
+  }
 }
 
 export default async function TagPage(props: TagPageProps) {

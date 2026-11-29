@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "OpenVitals blog.",
-  "homepage": "https://blog.hale.ngo/",
+  "homepage": "https://hale.ngo/blog/",
   "repository": {
     "type": "git",
     "url": "https://github.com/Hale-MTU/blog.git"
