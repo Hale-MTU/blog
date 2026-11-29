@@ -1,5 +1,6 @@
 // The three apps Hale publishes, in the order the blog lists them. A post names
 // its app with `app:` in its front matter; a post without one is general Hale news.
+// The editor offers the same three in public/admin/config.yml.
 import { asset } from './site'
 
 export const apps = ['openvitals', 'openwatch', 'openbridge'] as const
