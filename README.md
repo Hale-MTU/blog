@@ -55,8 +55,8 @@ A file named `.mdx` instead of `.md` can also use React components.
 `hale.ngo/blog/admin/` is [Sveltia CMS](https://sveltiacms.app/docs/intro), an editor for the posts that runs in the browser and commits to this repository. It is two files, `public/admin/index.html` and `public/admin/config.yml`. The site does not link to it, and the page is marked `noindex`.
 
 - Signing in takes a GitHub personal access token of someone with write access to this repository. A fine-grained token is enough: Hale-MTU as the resource owner, this repository only, and the repository permissions Contents and Pull requests set to read and write. The browser keeps the token in the local storage of hale.ngo, which the landing page and the docs share, so the token should open nothing but this repository.
-- Saving a post opens a draft pull request on a branch named `cms/posts/<slug>`, which the workflow builds like any other. Publish merges it, and the push to `main` deploys the site. "Save and Publish", in the menu of the Save button, commits straight to `main`.
-- An image uploaded from the editor goes to `public/images/posts/`.
+- Saving a post opens a draft pull request on a branch named `cms/posts/<slug>`, which the workflow builds like any other. Publish merges it, and the push to `main` deploys the site. An edit and a deletion go the same way: no change to a post reaches `main` without a pull request.
+- An image uploaded from the editor goes to `public/images/posts/`. One added while editing a post is part of that post's pull request. One uploaded, renamed or deleted in the Asset Library is committed straight to `main`, since Sveltia has no pull request for the library.
 - Only the `.md` posts are listed. A saved post has its tags as a block list, one `- release` per line, which reads the same as `[release]`.
 - The choices of the App field are written in `config.yml`, beside the list in `lib/apps.ts`.
 

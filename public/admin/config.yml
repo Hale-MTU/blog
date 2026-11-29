@@ -14,10 +14,9 @@ backend:
 
 # A save opens a draft pull request for the post, on a branch named cms/posts/<slug>,
 # and Publish merges it: nothing reaches main, and so the site, before that.
-# "Save and Publish" skips the pull request, for a typo in a published post.
-publish_mode:
-  type: preview
-  direct_publish: true
+# The same holds for an edit, a deletion and an image added from a post. There is
+# no `direct_publish`, which would let a save skip the pull request.
+publish_mode: preview
 
 # The base path is part of the address: next.config.mjs serves the site under /blog.
 # Preview links and the addresses of uploaded images are built from it.
