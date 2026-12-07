@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Hale blog admin</title>
+  </head>
+  <body>
+    <!--
+      Sveltia CMS, the editor for the posts in content/posts. It reads config.yml
+      from this folder. The page is plain HTML on purpose: the app is one script,
+      and it has to stay out of Next.js, whose dev server reloads a page it renders
+      on every file change. ^5 takes every 5.x release and stops at the next major
+      version, where the configuration may change.
+    -->
+    <script src="https://unpkg.com/@sveltia/cms@^5/dist/sveltia-cms.js"></script>
+  </body>
+</html>
