@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Sveltia CMS for the Hale blog, served at hale.ngo/blog/admin/.
+# Options: https://sveltiacms.app/docs/config-basics
+
+backend:
+  name: github
+  repo: Hale-MTU/blog
+  branch: main
+  # Sign-in is by personal access token. The "Sign in with GitHub" button needs an
+  # OAuth client running on a server, and none is deployed; with one, its address
+  # goes here as `base_url` and `oauth` joins this list.
+  auth_methods: [token]
+
+# A save opens a draft pull request for the post, on a branch named cms/posts/<slug>,
+# and Publish merges it: nothing reaches main, and so the site, before that.
+# The same holds for an edit, a deletion and an image added from a post. There is
+# no `direct_publish`, which would let a save skip the pull request.
+publish_mode: preview
+
+# The base path is part of the address: next.config.mjs serves the site under /blog.
+# Preview links and the addresses of uploaded images are built from it.
+site_url: https://hale.ngo/blog
+app_title: Hale blog
+logo:
+  src: /blog/hale-mark.png
+
+# Images uploaded from the editor. A post links them from the root,
+# ![Dashboard](/images/posts/dashboard.png), and Next.js adds the base path.
+media_folder: public/images/posts
+public_folder: /images/posts
+
+# A file name is an address, so it is kept to a-z, 0-9 and hyphens.
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# An optional field left empty is left out of the front matter.
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    description: The posts in content/posts. A post written as .mdx is not listed here.
+    folder: content/posts
+    extension: md
+    create: true
+    slug:
+      template: '{{slug}}'
+      hint: The file name, which is also the last part of the post's address. Renaming a published post breaks the links to it.
+    preview_path: posts/{{slug}}/
+    summary: "{{title}} - {{date | date('D MMM YYYY')}}"
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        default: '{{now}}'
+        hint: The list of posts is sorted by this date, newest first.
+      - name: description
+        label: Description
+        widget: string
+        required: false
+        hint: One line shown under the title in the post list and in the RSS feed.
+      - name: author
+        label: Author
+        widget: string
+        required: false
+      # The apps of lib/apps.ts: an app added there is added here too.
+      - name: app
+        label: App
+        widget: select
+        required: false
+        options:
+          - { label: OpenVitals, value: openvitals }
+          - { label: OpenWatch, value: openwatch }
+          - { label: OpenBridge, value: openbridge }
+        hint: The app the post is about. Leave it empty for news about Hale itself.
+      # The pattern is tested against the tags joined with commas.
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        pattern:
+          - '^([a-z0-9]+(-[a-z0-9]+)*(,[a-z0-9]+(-[a-z0-9]+)*)*)?$'
+          - Lowercase letters, digits and hyphens only - a tag becomes an address.
+        hint: Each tag gets a page of its own.
+      - name: body
+        label: Body
+        widget: richtext
